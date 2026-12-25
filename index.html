@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omkar Gadade - Computer Engineering student and aspiring software developer.">
+    <title>Omkar Gadade | Developer Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #0b0b12;
+            --card: #151520;
+            --purple: #9b72ff;
+            --white: #ffffff;
+            --muted: #a5a5b5;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11,11,18,0.95);
+            border-bottom: 1px solid #242433;
+        }
+
+        nav {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 26px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            color: var(--purple);
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(42px, 8vw, 75px);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .highlight {
+            color: var(--purple);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 600px;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--purple);
+            color: #100b1d;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 25px #9b72ff55;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--purple);
+            color: white;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-title span {
+            color: var(--purple);
+        }
+
+        .section-desc {
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
+
+        /* ABOUT */
+
+        .about-box {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #29293b;
+        }
+
+        .about-box p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        /* SKILLS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .skill {
+            background: var(--card);
+            padding: 20px;
+            border: 1px solid #29293b;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            border-color: var(--purple);
+            transform: translateY(-5px);
+        }
+
+        .skill h3 {
+            color: var(--purple);
+            font-size: 16px;
+        }
+
+        /* PROJECTS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #29293b;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--purple);
+        }
+
+        .project-card h3 {
+            color: var(--purple);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-card small {
+            display: inline-block;
+            margin-top: 18px;
+            color: #c5aaff;
+        }
+
+        /* EDUCATION */
+
+        .education-card {
+            background: var(--card);
+            border-left: 4px solid var(--purple);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .education-card p {
+            color: var(--muted);
+        }
+
+        /* CERTIFICATE */
+
+        .certificate {
+            background: var(--card);
+            border: 1px solid #29293b;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .certificate h3 {
+            color: var(--purple);
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            background: var(--card);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 15px 0 25px;
+        }
+
+        .email {
+            color: var(--purple);
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #29293b;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 650px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #151520;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 75vh;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">OG.</a>
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+                <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+                <li><a href="#education" onclick="closeMenu()">Education</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero container" id="home">
+        <div class="hero-content">
+
+            <div class="tag">HELLO, WORLD! I'M</div>
+
+            <h1>
+                Omkar <span class="highlight">Gadade.</span>
+            </h1>
+
+            <h2>Aspiring Software Developer</h2>
+
+            <p>
+                Computer Engineering student passionate about
+                Python, software development and building
+                practical solutions through technology.
+            </p>
+
+            <a href="#projects" class="btn">Explore Projects</a>
+
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+        <div class="container">
+
+            <h2 class="section-title">About <span>Me</span></h2>
+
+            <p class="section-desc">A little introduction.</p>
+
+            <div class="about-box">
+
+                <p>
+                    I'm Omkar Gadade, a final-year Computer
+                    Engineering student with an interest in
+                    software development and problem solving.
+                </p>
+
+                <p>
+                    My current learning journey focuses on
+                    Python programming, backend development,
+                    web technologies and database management.
+                </p>
+
+                <p>
+                    I enjoy learning by building projects and
+                    exploring how technology can solve
+                    real-world problems.
+                </p>
+
+                <p>
+                    My goal is to become a skilled software
+                    developer and continuously grow through
+                    practical experience.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+        <div class="container">
+
+            <h2 class="section-title">Technical <span>Skills</span></h2>
+
+            <p class="section-desc">
+                Technologies and tools I'm familiar with.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill"><h3>Python</h3></div>
+                <div class="skill"><h3>HTML</h3></div>
+                <div class="skill"><h3>CSS</h3></div>
+                <div class="skill"><h3>SQL</h3></div>
+                <div class="skill"><h3>LaTeX</h3></div>
+                <div class="skill"><h3>MS Word</h3></div>
+                <div class="skill"><h3>PowerPoint</h3></div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section id="projects">
+        <div class="container">
+
+            <h2 class="section-title">My <span>Projects</span></h2>
+
+            <p class="section-desc">
+                Some of my academic and development work.
+            </p>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+
+                    <h3>ForgeUp</h3>
+
+                    <p>
+                        A gamified, blockchain-verified holistic
+                        student growth platform integrating
+                        AI, machine learning and educational
+                        technology.
+                    </p>
+
+                    <small>Final Year Project | Ongoing</small>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <h3>Spam Detection System</h3>
+
+                    <p>
+                        A multilingual spam detection project
+                        using machine learning, text processing
+                        and classification techniques to
+                        identify suspicious messages.
+                    </p>
+
+                    <small>Python | Machine Learning</small>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <h3>Web Chatbot</h3>
+
+                    <p>
+                        A web-based chatbot application
+                        exploring backend development,
+                        database integration and
+                        interactive user interfaces.
+                    </p>
+
+                    <small>Python | Flask | SQLite</small>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+        <div class="container">
+
+            <h2 class="section-title">My <span>Education</span></h2>
+
+            <div class="education-card">
+
+                <h3>Bachelor of Engineering</h3>
+
+                <p>Computer Engineering</p>
+
+                <p>
+                    Dr. D. Y. Patil College of Engineering
+                    and Innovation, Talegaon
+                </p>
+
+                <p>Expected Graduation: 2027</p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CERTIFICATIONS -->
+
+    <section id="certifications">
+        <div class="container">
+
+            <h2 class="section-title">My <span>Certifications</span></h2>
+
+            <div class="certificate">
+
+                <h3>IBM - Develop Your First Chatbot</h3>
+
+                <p>
+                    Certificate focused on chatbot development
+                    and conversational AI fundamentals.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+        <div class="container">
+
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+
+            <div class="contact-box">
+
+                <h2>Let's Connect!</h2>
+
+                <p>
+                    Interested in opportunities, collaborations
+                    and connecting with fellow developers.
+                </p>
+
+                <a href="mailto:omkargadade.er@gmail.com"
+                   class="btn">
+                    Send Me an Email
+                </a>
+
+                <p class="email">
+                    omkargadade.er@gmail.com
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © <span id="year"></span> Omkar Gadade.
+            Designed and developed with passion.
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById("navLinks")
+                .classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("navLinks")
+                .classList.remove("active");
+        }
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
