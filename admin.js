@@ -1,5 +1,5 @@
 
-import { supabase } from './supabase.js';
+import { supabase } from './Supabase.js';
 
 const form = document.getElementById('loginForm');
 const message = document.getElementById('message');
